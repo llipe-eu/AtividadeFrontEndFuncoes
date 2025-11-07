@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input id="input" type="text">
+    <button  id="botao">enviar</button>
+
+    <ul id="lista">
+
+    </ul>
+
+    <script>
+
+    let input = document.getElementById("input");
+    let botao = document.getElementById("botao");
+    let value = localStorage.getItem("value");
+    let lista = document.getElementById("lista");
+    input.value = value
+
+    botao.addEventListener("click", function() {
+       console.log(input.value)
+       localStorage.setItem("value" , input.value)
+      
+
+       let item = document.createElement("li")
+       item.textContent = input.value
+       lista.appendChild(item)
+       localStorage.setItem("li", item.value)
+        input.value = ""
+       
+    })
+
+
+
+   
+    </script>
+</body>
+</html>
